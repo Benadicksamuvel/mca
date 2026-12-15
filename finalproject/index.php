@@ -7,8 +7,6 @@ if (isset($_SESSION["user_id"])) {
     exit;
 }
 
-require_once 'db.php';
-
 $error = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -18,27 +16,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if ($name === "" || $password === "") {
         $error = "Both fields are required.";
     } else {
-        // Fetch user by name
-        $stmt = $conn->prepare("SELECT user_id, name, password FROM register WHERE name = ?");
-        $stmt->bind_param("s", $name);
-        $stmt->execute();
-        $result = $stmt->get_result();
-
-        if ($result->num_rows === 1) {
-            $user = $result->fetch_assoc();
-            if ($password === $user["password"]) {
-                // Successful login – start session
-                $_SESSION["user_id"] = $user["user_id"];
-                $_SESSION["name"] = $user["name"];
-                header("Location: user.php");
-                exit;
-            } else {
-                $error = "Incorrect password. Please try again.";
-            }
-        } else {
-            $error = "No account found with that name.";
-        }
-        $stmt->close();
+        // Temporary mock login without a database
+        $_SESSION["user_id"] = 1;
+        $_SESSION["name"] = $name;
+        header("Location: user.php");
+        exit;
     }
 }
 ?>
